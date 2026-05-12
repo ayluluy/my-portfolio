@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Yapay zekanın yapamayıp insanların yapabileceği şeyler nelerdir?",
+    "excerpt": "Kısa özet daha sonra eklenecek.",
+    "date": "2026-05-11",
+    "featured_image": "./assets/images/medium1.png",
+    "url": "https://medium.com/@eyllylmaz_66080"
+  },
+  {
+    "id": 2,
+    "title": "Yapay Zekadan Ayrışan, İnsan Özgü",
+    "excerpt": "Kısa özet daha sonra eklenecek.",
+    "date": "2026-05-11",
+    "featured_image": "./assets/images/medium2.png",
+    "url": "https://medium.com/@eyllylmaz_66080"
+  },
+  {
+    "id": 3,
+    "title": "Ülkemizdeki İmkansız (Görünen) Girişimci Olmak",
+    "excerpt": "Kısa özet daha sonra eklenecek.",
+    "date": "2026-05-11",
+    "featured_image": "./assets/images/medium3.png",
+    "url": "https://medium.com/@eyllylmaz_66080"
+  }
+]

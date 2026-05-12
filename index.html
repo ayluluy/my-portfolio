@@ -1,0 +1,691 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eylül Yılmaz'ın portfolyo sitesi: projeler, blog yazıları, etkinlikler ve iletişim bilgileri.">
+    <meta name="theme-color" content="#E03F4F">
+    <meta property="og:title" content="Eylül Yılmaz">
+    <meta property="og:description" content="Yönetim Bilişim Sistemleri öğrencisinin portfolyo ve blog sayfası.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Eylül Yılmaz">
+    <meta name="twitter:description" content="Portfolyo, projeler ve blog yazıları.">
+    <meta name="twitter:image" content="">
+    <link rel="icon" type="image/png" href="./assets/images/icon3.png">
+
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <!-- Google Fonts: Monospace forward theme -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <title>Eylül Yılmaz — Portfolyo</title>
+    
+    <!-- Dynamic Meta Tags for Current Domain -->
+    <script>
+        const origin = window.location.origin;
+        document.querySelector('meta[property="og:url"]').setAttribute('content', origin + '/');
+        document.querySelector('meta[property="og:image"]').setAttribute('content', origin + '/assets/images/pixel.png');
+        document.querySelector('meta[name="twitter:image"]').setAttribute('content', origin + '/assets/images/pixel.png');
+    </script>
+</head>
+<body>
+    <div class="cursor" aria-hidden="true"></div>
+
+    <!-- Arka plan canvas animasyonu -->
+    <canvas id="canvas-animation" class="bg-canvas"></canvas>
+
+    <!-- Üst Bar: Tema + Hamburger -->
+    <header class="header">
+        <div class="navbar-container">
+            <a href="#home" class="top-brand scroll-link" aria-label="Ana sayfaya git">Eylül Yılmaz</a>
+
+            <nav class="top-nav" aria-label="Ana menü">
+                <a href="#home" class="nav-link scroll-link">Anasayfa</a>
+                <a href="#about" class="nav-link scroll-link">Hakkımda</a>
+                <a href="#projects" class="nav-link scroll-link">Projeler</a>
+                <a href="#recommendations" class="nav-link scroll-link">Öneriler</a>
+                <a href="#blog" class="nav-link scroll-link">Medium Yazıları</a>
+                <a href="#contact" class="nav-link scroll-link">İletişim</a>
+                <div class="cv-menu" id="cvMenu">
+                    <button type="button" class="nav-link cv-menu-toggle" id="cvMenuToggle" aria-expanded="false" aria-haspopup="true">
+                        CV İndir
+                    </button>
+                    <div class="cv-menu-dropdown" id="cvMenuDropdown">
+                        <a href="./Eylül Cv.pdf" class="cv-option" id="cvOptionTr" download="Eylul-Yilmaz-CV-TR.pdf">Türkçe CV</a>
+                        <a href="./assets/images/Eyl%C3%BCl_Y%C4%B1lmaz_CV.pdf" class="cv-option" id="cvOptionEn" target="_blank" rel="noopener">English CV</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="top-controls">
+                <button id="themeToggle" class="theme-toggle-btn" type="button" title="Tema değiştir" aria-label="Tema değiştir"></button>
+                <button id="langToggle" class="lang-toggle-btn" type="button" title="Dili değiştir" aria-label="Dili değiştir">EN</button>
+                <button id="hamburger" class="hamburger" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sağ kenar nokta navigasyonu -->
+    <nav class="side-nav" id="sideNav" aria-label="Bölüm navigasyonu">
+        <a class="side-dot active" href="#home"            data-target="home"            title="Anasayfa"></a>
+        <a class="side-dot"        href="#about"           data-target="about"           title="Hakkımda"></a>
+        <a class="side-dot"        href="#projects"        data-target="projects"        title="Projeler"></a>
+        <a class="side-dot"        href="#events"          data-target="events"          title="Etkinlikler"></a>
+        <a class="side-dot"        href="#blog"            data-target="blog"            title="Medium Yazıları"></a>
+        <a class="side-dot"        href="#recommendations" data-target="recommendations" title="Öneriler"></a>
+        <a class="side-dot"        href="#contact"         data-target="contact"         title="İletişim"></a>
+    </nav>
+
+    <!-- ═══════════════════════════════════
+         BÖLÜM 1 — ANASAYFA (HERO)
+    ═══════════════════════════════════ -->
+    <section id="home" class="scroll-section hero-section" aria-labelledby="home-title">
+        <div class="hero-inner">
+
+            <!-- İsim bloğu — sağdan kayarak gelir -->
+            <div class="hero-name-block">
+                <h1 class="kage-name" id="home-title">
+                    <span class="kage-line kage-first">Eylül</span>
+                    <span class="kage-line kage-last">Yılmaz</span>
+                </h1>
+                <p class="hero-tagline" id="typewriter-target">Yönetim Bilişim Sistemleri Öğrencisi</p>
+                <div class="hero-actions">
+                    <a href="#about"   class="btn btn-primary  scroll-link">Keşfet</a>
+                    <a href="#contact" class="btn btn-secondary scroll-link">İletişim</a>
+                </div>
+            </div>
+
+            <!-- Animasyon / görsel alanı -->
+            <div class="hero-visual" id="heroVisual">
+                    <img src="./assets/images/pixel.png" alt="Eylül Yılmaz — Portresi" class="hero-pixel-art">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════
+         BÖLÜM 2 — HAKKIMDA
+    ═══════════════════════════════════ -->
+    <section id="about" class="scroll-section about-section reveal-section" aria-labelledby="about-title">
+        <div class="section-inner">
+            <span class="section-num">01</span>
+            <h2 class="section-heading" id="about-title">Hakkımda</h2>
+
+            <div class="about-layout">
+                <!-- Fotoğraf / görsel alanı -->
+                <div class="about-visual">
+                    <div class="photo-frame">
+                        <img
+                            src="./assets/images/yoruldum.png"
+                            alt="Eylül Yılmaz — Profil Fotoğrafı"
+                            class="profile-photo"
+                            onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\'><span>✨</span><p>Portre görseli<br>yakında burada</p></div>'"
+                        >
+                    </div>
+                </div>
+
+                <!-- Metin -->
+                <div class="about-text-block">
+                    <p class="about-bio">Finans, veri analizi ve dijital pazarlama alanlarında kendini geliştiren bir Yönetim Bilişim Sistemleri öğrencisiyim.</p>
+                    <p class="about-bio">Analitik düşünme, takım çalışması ve etkili iletişimi birleştirerek hem teknik hem sosyal fayda üreten projelerde aktif rol alıyorum.</p>
+
+                    <div class="about-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Üniversite</span>
+                            <span class="meta-val">Fırat Üniversitesi — Yönetim Bilişim Sistemleri</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">GANO</span>
+                            <span class="meta-val">3.30 / 4.00</span>
+                        </div>
+                    </div>
+
+                    <h3 class="skills-heading">Teknoloji Yetkinlikleri</h3>
+                    <div class="skills-chip-grid" aria-label="Kullanılan teknolojiler">
+                        <span class="skill-chip">SQL</span>
+                        <span class="skill-chip">C#</span>
+                        <span class="skill-chip">Python</span>
+                        <span class="skill-chip">OpenCV</span>
+                        <span class="skill-chip">MS Office</span>
+                        <span class="skill-chip">Canva</span>
+                        <span class="skill-chip">Süreç Planlama</span>
+                        <span class="skill-chip">Problem Çözme</span>
+                        <span class="skill-chip">Sunum ve Moderasyon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         BÖLÜM 3 — PROJELER
+    ═══════════════════════════════════ -->
+    <section id="projects" class="scroll-section projects-section reveal-section" aria-labelledby="projects-title">
+        <div class="section-inner">
+            <span class="section-num">02</span>
+            <h2 class="section-heading" id="projects-title">Projeler</h2>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="academic">Akademik</button>
+                <button class="filter-btn" data-filter="personal">Kişisel</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         BÖLÜM 4 — ETKİNLİKLER
+    ═══════════════════════════════════ -->
+    <section id="events" class="scroll-section events-section reveal-section" aria-labelledby="events-title">
+        <div class="section-inner">
+            <span class="section-num">03</span>
+            <h2 class="section-heading" id="events-title">Etkinlikler</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2024+</div>
+                    <div
+                        class="timeline-content timeline-content-clickable"
+                        data-event-id="firat-hsd"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Fırat Üniversitesi HSD etkinlik detayını aç"
+                    >
+                        <h3>Fırat Üniversitesi HSD — Başkan Yardımcısı</h3>
+                        <p>Kulüp koordinasyonu, etkinlik/sponsorluk süreçleri ve kurumlar arası iletişim yönetimi.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Staj</div>
+                    <div
+                        class="timeline-content timeline-content-clickable"
+                        data-event-id="desa-it-staj"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Desa Deri IT stajı detayını aç"
+                    >
+                        <h3>Desa Deri — IT Stajyeri</h3>
+                        <p>Ağ/sunucu sistemlerinde teknik destek, yazılım kurulumu ve veri entegrasyonu süreçleri.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Araştırma</div>
+                    <div
+                        class="timeline-content timeline-content-clickable"
+                        data-event-id="tubitak-2209a-arastirma"
+                        role="button"
+                        tabindex="0"
+                        aria-label="TÜBİTAK 2209-A araştırma projesi detayını aç"
+                    >
+                        <h3>TÜBİTAK 2209-A Araştırma Projesi</h3>
+                        <p>Türk işaret dili jestlerini tanıyan yapay zeka modelinde veri hazırlama ve modelleme çalışmaları.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Sosyal Etki</div>
+                    <div
+                        class="timeline-content timeline-content-clickable"
+                        data-event-id="sosyal-etki-gonulluluk"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Gönüllülük ve gençlik projeleri detayını aç"
+                    >
+                        <h3>Gönüllülük ve Gençlik Projeleri</h3>
+                        <p>İpek Yolu Afet Gönüllüleri, KA154 Erasmus+ ve T3 Vakfı kapsamında aktif katılım.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         BÖLÜM 4.5 — ÖNERİLER (KİTAP, BELGESEL, FİLM)
+    ═══════════════════════════════════ -->
+    <section id="recommendations" class="scroll-section recommendations-section reveal-section" aria-labelledby="recommendations-title">
+        <div class="section-inner">
+            <span class="section-num">03A</span>
+            <h2 class="section-heading" id="recommendations-title">Kitap, Belgesel & Film Önerileri</h2>
+            
+            <div class="recommendations-container">
+                <!-- KİTAPLAR -->
+                <article class="story-step story-step-clickable" data-step data-recommendations-id="books" role="button" tabindex="0" aria-label="Kitaplar detayını aç">
+                    <span class="story-year">📚 Kitaplar</span>
+                    <h3>İlham Verici ve Gelişim Kitapları</h3>
+                    <p>Kişisel gelişim, teknoloji ve inovasyon hakkında okuduğum ve tavsiye ettiğim kitaplar.</p>
+                </article>
+
+                <!-- BELGESELLER & ANİMASYONLAR -->
+                <article class="story-step story-step-clickable" data-step data-recommendations-id="documentaries" role="button" tabindex="0" aria-label="Belgeseller ve animasyonlar detayını aç">
+                    <span class="story-year">🎬 Belgeseller & Animasyonlar</span>
+                    <h3>Belgeseller & Animasyonlar</h3>
+                    <p>Hayal gücünü, insan hikayelerini ve dünyaya farklı bakış açılarını bir araya getiren seçkiler.</p>
+                </article>
+
+                <!-- FİLMLER -->
+                <article class="story-step story-step-clickable" data-step data-recommendations-id="movies" role="button" tabindex="0" aria-label="Filmler detayını aç">
+                    <span class="story-year">🎭 Filmler</span>
+                    <h3>Düşündüren Filmler</h3>
+                    <p>Hikaye anlatımı, karakter gelişimi ve yaratıcı sinematografi açısından özel bulduğum filmler.</p>
+                </article>
+
+            </div>
+
+            <!-- Kitaplar Detay Sayfası -->
+            <div id="recommendations-detail" class="recommendations-detail-page hidden" data-page="recommendations-detail">
+                <button class="back-btn" id="backToRecommendations">← Önerilere Dön</button>
+                <h3 class="recommendations-detail-title" id="recommendationsDetailTitle">Kitaplar</h3>
+                
+                <div class="recommendations-carousel" id="recommendationsCarousel">
+                    <div class="recommendations-content" id="recommendationsContent">
+                        <!-- Kitap 1 -->
+                        <div class="recommendation-card" data-rec-group="books">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/k1.png" alt="Kitap önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Kitap Önerisi</h3>
+                                <p class="recommendation-description">
+                                    Bu kitap bana farklı düşünme biçimlerini, üretkenliği ve kendimi geliştirme isteğini hatırlatıyor. Okurken altını çizdiğim fikirler bana ilham verdi.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Kitap 2 -->
+                        <div class="recommendation-card" data-rec-group="books">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/k2.png" alt="Kitap önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Gelişim Kitabı</h3>
+                                <p class="recommendation-description">
+                                    Kendi yolumu çizerken daha disiplinli, meraklı ve cesur olmam gerektiğini hissettiren bir öneri. Özellikle motivasyon aradığım dönemlerde iyi geliyor.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Kitap 3 -->
+                        <div class="recommendation-card" data-rec-group="books">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/k3.png" alt="Kitap önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>İlham Veren Okuma</h3>
+                                <p class="recommendation-description">
+                                    Bana yeni bakış açıları kazandıran, düşüncelerimi toparlamama yardımcı olan bir öneri. Sayfaları arasında kendime küçük notlar çıkarmayı seviyorum.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-category-choice" data-rec-group="documentaries">
+                            <button class="recommendation-category-card" type="button" data-rec-filter="animations">
+                                <img src="./assets/images/soul.jpg" alt="Animasyonlar kapak görseli" class="recommendation-category-cover">
+                                <span class="recommendation-category-icon">✨</span>
+                                <strong>Animasyonlar</strong>
+                                <small>Renkli hikayeler, güçlü duygular ve yaratıcı dünyalar.</small>
+                            </button>
+                            <button class="recommendation-category-card" type="button" data-rec-filter="documentary-films">
+                                <img src="./assets/images/documentary1.png" alt="Belgeseller kapak görseli" class="recommendation-category-cover">
+                                <span class="recommendation-category-icon">🎥</span>
+                                <strong>Belgeseller</strong>
+                                <small>Gerçek hikayeler, keşifler ve düşündüren anlatılar.</small>
+                            </button>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="animations">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/Ekran görüntüsü 2026-05-11 110901.png" alt="Megamind animasyon önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Megamind</h3>
+                                <p class="recommendation-description">Kötü olmayı seçen bir karakterin aslında kim olmak istediğini keşfetmesini eğlenceli ve zeki bir dille anlatıyor.</p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="animations">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/Ekran görüntüsü 2026-05-11 110941.png" alt="Ejderhanı Nasıl Eğitirsin animasyon önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Ejderhanı Nasıl Eğitirsin</h3>
+                                <p class="recommendation-description">Önyargıları aşmanın, dostluğun ve cesaretin bazen savaşmak yerine anlamaya çalışmakla başladığını hatırlatıyor.</p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="animations">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/Neşeli_ayaklar.jpg" alt="Neşeli Ayaklar animasyon önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Neşeli Ayaklar</h3>
+                                <p class="recommendation-description">Kendi sesini bulma, farklılıklarını kabullenme ve kalabalığın içinde kendin olabilme üzerine sıcacık bir hikaye.</p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="animations">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/soul.jpg" alt="Soul animasyon önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Soul</h3>
+                                <p class="recommendation-description">Hayattaki amacımızı ararken küçük anların değerini fark ettiren, müzikle ve duyguyla dolu zarif bir animasyon.</p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="animations">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/VOL-İ.png" alt="VOL-İ animasyon önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>VOL-İ</h3>
+                                <p class="recommendation-description">Tüketimle kirlenmiş bir dünyada sevginin, merakın ve küçük bir umut ışığının neleri değiştirebileceğini gösteriyor.</p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="animations">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/Yukarı_Bak.jpg" alt="Yukarı Bak animasyon önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Yukarı Bak</h3>
+                                <p class="recommendation-description">Kaybetmek, hayal kurmak ve yeniden yola çıkmak üzerine; hem komik hem de kalbe dokunan unutulmaz bir yolculuk.</p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="documentary-films">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/documentary1.png" alt="Humpback Whales belgesel önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Humpback Whales</h3>
+                                <p class="recommendation-description">Nesli tükenme tehlikesinden dönen kambur balinaların göçünü ve okyanustaki büyüleyici yaşamlarını etkileyici görüntülerle anlatıyor.</p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="documentary-films">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/documentary2.png" alt="My Octopus Teacher belgesel önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>My Octopus Teacher</h3>
+                                <p class="recommendation-description">Bir dalgıcın ahtapotla kurduğu beklenmedik bağ üzerinden doğaya sabırla bakmanın ne kadar dönüştürücü olduğunu gösteriyor.</p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="documentary-films">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/documentary3.png" alt="Buy Now! The Shopping Conspiracy belgesel önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Buy Now! The Shopping Conspiracy</h3>
+                                <p class="recommendation-description">Modern tüketim alışkanlıklarının perde arkasını sorgulatan, alışverişe ve ihtiyaç kavramına yeniden bakmayı sağlayan çarpıcı bir belgesel.</p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="movies">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/Ekran görüntüsü 2026-05-11 105341.png" alt="Düşündüren film önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Düşündüren Film</h3>
+                                <p class="recommendation-description">
+                                    Hikayesi bittikten sonra bile zihnimde dönmeye devam eden filmleri seviyorum. Karakterlerin iç dünyası bana çok şey düşündürüyor.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-card" data-rec-group="movies">
+                            <div class="recommendation-visual">
+                                <img src="./assets/images/yesil_yol.jpg" alt="Yeşil Yol film önerisi" class="recommendation-image">
+                            </div>
+                            <div class="recommendation-info">
+                                <h3>Görsel Anlatım</h3>
+                                <p class="recommendation-description">
+                                    Sadece konusu değil, renkleri, sahneleri ve müziğiyle de atmosfer kuran filmler bana tasarım açısından da ilham veriyor.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Carousel Kontrolleri -->
+                    <div class="carousel-controls" aria-label="Öneriler gezinme">
+                        <button class="carousel-btn" id="recommendationsPrev" type="button" aria-label="Önceki öneri">←</button>
+                        <span class="carousel-counter" id="recommendationsCounter">1 / 3</span>
+                        <button class="carousel-btn" id="recommendationsNext" type="button" aria-label="Sonraki öneri">→</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         BÖLÜM 5 — BLOG
+    ═══════════════════════════════════ -->
+    <section id="blog" class="scroll-section blog-section reveal-section" aria-labelledby="blog-title">
+        <div class="section-inner">
+            <span class="section-num">04</span>
+            <div class="blog-heading-row">
+                <h2 class="section-heading" id="blog-title">
+                    <span class="medium-logo-mark" aria-hidden="true">M</span>
+                    Medium Yazıları
+                </h2>
+
+                <div class="blog-carousel-controls" aria-label="Medium yazıları gezinme">
+                    <button class="carousel-btn" id="blogPrev" type="button" aria-label="Önceki kart">←</button>
+                    <button class="carousel-btn" id="blogNext" type="button" aria-label="Sonraki kart">→</button>
+                </div>
+            </div>
+
+            <div class="blog-carousel" id="blogCarousel" aria-label="Medium yazıları akışı">
+                <div class="blog-posts" id="blogPosts">
+                    <div class="blog-card medium-card" data-post-id="1">
+                        <div class="medium-card-cover">
+                            <img src="./assets/images/medium1.png" alt="Yapay zekanın yapamayıp insanların yapabileceği şeyler nelerdir? görseli">
+                        </div>
+                        <div class="medium-card-content">
+                            <h3>Yapay zekanın yapamayıp insanların yapabileceği şeyler nelerdir?</h3>
+                            <p>Kısa özet daha sonra eklenecek.</p>
+                            <a class="medium-read-link" href="https://medium.com/@eyllylmaz_66080" target="_blank" rel="noopener">Yazıya Git</a>
+                        </div>
+                    </div>
+                    <div class="blog-card medium-card" data-post-id="2">
+                        <div class="medium-card-cover">
+                            <img src="./assets/images/medium2.png" alt="Ülkemizdeki İmkansız Görünen Girişimci Olmak görseli">
+                        </div>
+                        <div class="medium-card-content">
+                            <h3>Ülkemizdeki İmkansız (Görünen) Girişimci Olmak</h3>
+                            <p>Kısa özet daha sonra eklenecek.</p>
+                            <a class="medium-read-link" href="https://medium.com/@eyllylmaz_66080" target="_blank" rel="noopener">Yazıya Git</a>
+                        </div>
+                    </div>
+                    <div class="blog-card medium-card" data-post-id="3">
+                        <div class="medium-card-cover">
+                            <img src="./assets/images/medium3.png" alt="Yapay Zekadan Ayrışan İnsan Özgü görseli">
+                        </div>
+                        <div class="medium-card-content">
+                            <h3>Yapay Zekadan Ayrışan, İnsan Özgü</h3>
+                            <p>Kısa özet daha sonra eklenecek.</p>
+                            <a class="medium-read-link" href="https://medium.com/@eyllylmaz_66080" target="_blank" rel="noopener">Yazıya Git</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog yazısı detay alanı (gizli başlar) -->
+            <div id="blog-post" class="blog-post-page hidden" data-page="blog-post">
+                <button class="back-btn" id="backToBlog">← Tüm Yazılar</button>
+                <article id="postContent"></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+         BÖLÜM 6 — İLETİŞİM & GERİBİLDİRİM
+    ═══════════════════════════════════ -->
+    <section id="contact" class="scroll-section contact-section reveal-section" aria-labelledby="contact-title">
+        <div class="section-inner">
+            <span class="section-num">05</span>
+            <h2 class="section-heading" id="contact-title">Seninle Konuşalım</h2>
+            <p class="contact-intro">Kariyer, teknoloji, hobiler ya da sadece sohbet etmek için mesajını bekliyorum!</p>
+
+            <div class="contact-layout">
+                <!-- Form -->
+                <div class="contact-form-block">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Adınız</label>
+                            <input type="text" id="name" name="name" placeholder="Adınız Soyadınız" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" name="email" placeholder="ornek@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="topic">Konu</label>
+                            <select id="topic" name="topic">
+                                <option value="">Konu seçin...</option>
+                                <option value="kariyer">💼 Kariyer</option>
+                                <option value="teknoloji">💻 Teknoloji</option>
+                                <option value="tasarim">🎨 Tasarım</option>
+                                <option value="hobi">🎯 Hobi</option>
+                                <option value="elestiri">🌟 Eleştiri / Geribildirim</option>
+                                <option value="proje">🚀 Proje İş Birliği</option>
+                                <option value="diger">💬 Diğer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mesaj</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Merhaba Eylül, seninle ... hakkında konuşmak istiyorum." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Gönder 🚀</button>
+                    </form>
+                </div>
+
+                <!-- Konu etiketleri + sosyal -->
+                <div class="contact-side">
+                    <h3>Ne hakkında konuşabiliriz?</h3>
+                    <div class="topic-chips">
+                        <span class="chip">💼 Kariyer</span>
+                        <span class="chip">💻 Teknoloji</span>
+                        <span class="chip">🎨 Tasarım</span>
+                        <span class="chip">🎯 Hobi</span>
+                        <span class="chip">📚 Eğitim</span>
+                        <span class="chip">🚀 Proje</span>
+                        <span class="chip">✍️ Yazarlık</span>
+                        <span class="chip">🌟 Eleştiri</span>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">Bul Beni</h3>
+                    <div class="footer-social">
+                        <a href="https://github.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                        </a>
+                        <a href="https://medium.com/@eyllylmaz_66080" target="_blank" rel="noopener" class="footer-social-link" aria-label="Medium">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3.4 6.6c.2-.4.6-.6 1-.6h15.2c.4 0 .8.2 1 .6.2.4.1.9-.2 1.2l-3.8 4.6 3.8 4.6c.3.3.4.8.2 1.2-.2.4-.6.6-1 .6H4.4c-.4 0-.8-.2-1-.6-.2-.4-.1-.9.2-1.2l3.8-4.6-3.8-4.6c-.3-.3-.4-.8-.2-1.2zm2.7 1.4 2.9 3.6-2.9 3.6h12.8l-2.9-3.6 2.9-3.6H6.1z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/aylul01/" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-logo">Eylül Yılmaz</span>
+                <p class="footer-tagline">Modern tasarım, interaktif animasyonlar<br>ve fark yaratan projelerle.</p>
+                <div class="footer-social">
+                    <a href="https://github.com"   target="_blank" rel="noopener" class="footer-social-link" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+                    <a href="https://medium.com/@eyllylmaz_66080" target="_blank" rel="noopener" class="footer-social-link" aria-label="Medium">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M3.4 6.6c.2-.4.6-.6 1-.6h15.2c.4 0 .8.2 1 .6.2.4.1.9-.2 1.2l-3.8 4.6 3.8 4.6c.3.3.4.8.2 1.2-.2.4-.6.6-1 .6H4.4c-.4 0-.8-.2-1-.6-.2-.4-.1-.9.2-1.2l3.8-4.6-3.8-4.6c-.3-.3-.4-.8-.2-1.2zm2.7 1.4 2.9 3.6-2.9 3.6h12.8l-2.9-3.6 2.9-3.6H6.1z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/aylul01/" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4 class="footer-heading">Bölümler</h4>
+                <ul>
+                    <li><a href="#home"     class="scroll-link">Anasayfa</a></li>
+                    <li><a href="#about"    class="scroll-link">Hakkımda</a></li>
+                    <li><a href="#projects" class="scroll-link">Projeler</a></li>
+                    <li><a href="#events"          class="scroll-link">Etkinlikler</a></li>
+                    <li><a href="#recommendations" class="scroll-link">Öneriler</a></li>
+                    <li><a href="#blog"            class="scroll-link">Medium Yazıları</a></li>
+                    <li><a href="#contact"         class="scroll-link">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 class="footer-heading">İletişim</h4>
+                <ul>
+                    <li><a href="mailto:eyllyimaz853@gmail.com" class="footer-contact-link" aria-label="Gmail">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm-.4 4.25-7.07 4.42a1 1 0 0 1-1.06 0L4.4 8.25A1 1 0 1 1 5.46 6.55L12 10.64l6.54-4.09a1 1 0 1 1 1.06 1.7Z"/>
+                        </svg>
+                        Gmail
+                    </a></li>
+                    <li><a href="https://github.com" target="_blank" rel="noopener" class="footer-contact-link" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.58.11.79-.25.79-.56v-2.02c-3.22.7-3.9-1.38-3.9-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.57-.29-5.28-1.29-5.28-5.74 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19A11.08 11.08 0 0 1 12 6.02c.99 0 1.99.13 2.92.39 2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.07.75.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.08.79 2.18v3.02c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/>
+                        </svg>
+                        GitHub
+                    </a></li>
+                    <li><a href="https://www.linkedin.com/in/aylul01/" target="_blank" rel="noopener" class="footer-contact-link" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.95v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.54V9H7.1v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z"/>
+                        </svg>
+                        LinkedIn
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <strong>Eylül Yılmaz</strong>. Tüm hakları saklıdır.</p>
+            <p class="footer-made">Web Tasarım projesi için yapıldı</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="./js/config.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" defer></script>
+    <script src="./js/theme.js"></script>
+    <script src="./js/i18n.js"></script>
+    <script src="./js/blog.js"></script>
+    <script src="./js/projects.js"></script>
+    <script src="./js/animations.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
